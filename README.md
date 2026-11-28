@@ -44,7 +44,7 @@ python -m http.server 4173 --directory site
 
 ## Деплой
 
-Сайт опубликован на GitHub Pages: https://sandrareich-oss.github.io/portfolio/
+Сайт опубликован на GitHub Pages: https://alexandra-design.ru/ (старый адрес: https://sandrareich-oss.github.io/portfolio/). Кастомный домен задан в настройках Pages; записи DNS хранятся у регистратора домена.
 
 Деплой автоматический: при каждом push в `main` workflow `.github/workflows/deploy.yml` берёт содержимое папки `site/` (файлы `index.html`, `monitor-demo.html` и папки `assets/`, `demo-assets/`) и публикует его на Pages. Сборка не нужна — можно запустить и вручную через `workflow_dispatch` во вкладке Actions.
 
