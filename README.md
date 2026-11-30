@@ -8,7 +8,7 @@
 Портфель/
 ├─ site/
 │  ├─ index.html                     # сам сайт (HTML + CSS + JS + изображения в base64)
-│  ├─ assets/                        # внешние медиа: mockup.png, mockup-main.png, block-1.png, formula-editor.png, fbd-editor.mp4
+│  ├─ assets/                        # внешние медиа: mockup.png, mockup-main.png, monitoring-mockup.webp, block-1.png, formula-editor.png, fbd-editor.mp4
 │  ├─ monitor-demo.html               # кликабельный прототип «Монитора», встроен в кейс 1
 │  └─ demo-assets/                    # логотип и аватар прототипа
 ├─ serve.ps1                         # локальный запуск (Python http.server + браузер)

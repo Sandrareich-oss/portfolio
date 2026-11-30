@@ -119,6 +119,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
 
 /* ---------- covers ---------- */
 .ph.cover,.band .ph.cover{aspect-ratio:2540/1650;padding:0;color:transparent;background:url("assets/mockup-main.png") center/contain no-repeat}
+.ph.cover.monitor{aspect-ratio:3/2;background-image:url("assets/monitoring-mockup.webp")}
+.ph.cover.monitor .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;color:#fff;font:600 clamp(10px,1.4vw,16px)/1.2 "Onest","Segoe UI",Helvetica,Arial,sans-serif;text-transform:none;letter-spacing:0;padding:.32em 1.15em;border-radius:.36em;white-space:nowrap}
 .ph.wip,.band .ph.wip{aspect-ratio:16/9;padding:0;overflow:hidden;container-type:inline-size;background:#050505}
 .wip::before{content:"";position:absolute;inset:0;background:radial-gradient(38% 55% at var(--bx,8%) var(--by,82%),rgba(205,62,12,.95),rgba(205,62,12,0) 70%),radial-gradient(30% 45% at var(--cx,96%) var(--cy,68%),rgba(190,70,22,.75),rgba(190,70,22,0) 70%),radial-gradient(40% 30% at 50% 100%,rgba(120,30,5,.8),rgba(120,30,5,0) 70%)}
 .wip.v3{--bx:92%;--by:78%;--cx:4%;--cy:62%}
@@ -501,7 +503,7 @@ body{-webkit-tap-highlight-color:transparent}
     </div>
 
     <section class="panel" id="p-projects" role="tabpanel" aria-labelledby="t-projects">
-      <a class="proj" href="#project-1"><div class="no">01/</div><div class="ph wip v1" role="img" aria-label="Обложка проекта 1: мониторинг документов, изображение готовится"><div class="scr"></div><div class="tag">В процессе</div></div><h2>Мониторинг документов — от&nbsp;хаоса к&nbsp;прозрачности</h2><p>редизайн модуля мониторинга отправлений в&nbsp;экосистеме документооборота</p></a>
+      <a class="proj" href="#project-1"><div class="no">01/</div><div class="ph cover monitor" role="img" aria-label="Обложка проекта: модуль мониторинга документов на экране монитора"><div class="tag">В процессе</div></div><h2>Мониторинг документов — от&nbsp;хаоса к&nbsp;прозрачности</h2><p>редизайн модуля мониторинга отправлений в&nbsp;экосистеме документооборота</p></a>
       <a class="proj" href="#project-2"><div class="no">02/</div><div class="ph cover" role="img" aria-label="Обложка проекта: FBD-редактор математических формул на экране монитора"></div><h2>FBD-редактор математических формул в системе SCADA</h2><p>на 40% сократили время настройки стенда</p></a>
       <a class="proj" href="#project-3"><div class="no">03/</div><div class="ph wip v3" role="img" aria-label="Обложка проекта 3: в процессе"><div class="scr"></div><div class="tag">В процессе</div></div><h2>Название проекта 3</h2><p>Одна строка о продукте и роли</p></a>
     </section>
@@ -537,6 +539,8 @@ body{-webkit-tap-highlight-color:transparent}
     <p class="case-sub hl">от&nbsp;хаоса к&nbsp;прозрачности</p>
     <div class="tags"><span>2026</span><span>B2B</span><span>Web</span><span>Monitoring</span></div>
   </header>
+  <figure class="case-cover"><img src="assets/monitoring-mockup.webp" width="2400" height="1600" alt="Обложка проекта: модуль мониторинга документов на&nbsp;экране монитора"></figure>
+
   <div class="block"><h2 class="about-h">О&nbsp;проекте</h2>
     <dl class="rows">
       <div><dt>Продукт</dt><dd>Экосистема документооборота (Enterprise B2B&nbsp;/ GovTech). Модуль «Монитор» отслеживает путь сообщений, созданных в&nbsp;модуле «Документооборот».</dd></div>
