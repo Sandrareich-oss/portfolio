@@ -1126,13 +1126,19 @@ body{-webkit-tap-highlight-color:transparent}
     window.addEventListener('load', fitLabels);
 
 
+    var staticSet = {};
+    cfg.staticKeys.forEach(function(k){ staticSet[k] = true; });
     var items = ORD.map(function(key, i){
       var it = nodeEls[key] || edgeEls[key];
       it.start = i * 0.9 / (ORD.length - 1);
       it.dur = 0.1;
+      it.static = !!staticSet[key];
       return it;
     });
-    zoneEls.forEach(function(z){ z.start = (nodeEls[z.anchor] || {start:0}).start; });
+    zoneEls.forEach(function(z, i){
+      z.start = (nodeEls[z.anchor] || {start:0}).start;
+      z.static = i === 0;
+    });
 
     var rmq = window.matchMedia('(prefers-reduced-motion: reduce)');
     var smq = window.matchMedia('(max-width: 860px)');
@@ -1145,7 +1151,7 @@ body{-webkit-tap-highlight-color:transparent}
           var len = it.el.getTotalLength();
           it.len = len;
           it.el.style.strokeDasharray = len + ' ' + len;
-          it.el.style.strokeDashoffset = isStatic() ? 0 : len;
+          it.el.style.strokeDashoffset = (it.static || isStatic()) ? 0 : len;
         }
       });
     }
@@ -1157,7 +1163,7 @@ body{-webkit-tap-highlight-color:transparent}
       lastP = p;
       for (var i = 0; i < items.length; i++){
         var it = items[i];
-        var k = ease(clamp((p - it.start) / it.dur, 0, 1));
+        var k = it.static ? 1 : ease(clamp((p - it.start) / it.dur, 0, 1));
         if (it.kind === 'node'){
           it.inner.style.opacity = k;
           it.inner.style.transform = 'translateY(' + ((1 - k) * 12).toFixed(2) + 'px) scale(' + (0.955 + 0.045 * k).toFixed(3) + ')';
@@ -1173,7 +1179,7 @@ body{-webkit-tap-highlight-color:transparent}
         }
       }
       zoneEls.forEach(function(z){
-        var kz = ease(clamp((p - z.start) / 0.14, 0, 1));
+        var kz = z.static ? 1 : ease(clamp((p - z.start) / 0.14, 0, 1));
         z.rect.style.opacity = kz;
         z.label.style.opacity = kz;
       });
@@ -1283,7 +1289,8 @@ body{-webkit-tap-highlight-color:transparent}
     return {
       svgId:o.svgId, wrapId:o.wrapId, barId:o.barId, stepId:o.stepId, hintId:o.hintId,
       prefix:o.prefix || '', joinLabels:o.joinLabels, nodes:N, edges:o.edges(N, tt, bb, lf, rt),
-      order:o.order, zones:o.zones, zoneH:o.zoneH, viewW:o.viewW, viewH:o.viewH, gaps:o.gaps
+      order:o.order, zones:o.zones, zoneH:o.zoneH, viewW:o.viewW, viewH:o.viewH, gaps:o.gaps,
+      staticKeys:o.staticKeys || []
     };
   }
 
@@ -1291,6 +1298,7 @@ body{-webkit-tap-highlight-color:transparent}
     svgId:'flowSvg', wrapId:'flowWrap', barId:'flowBar', stepId:'flowStep', hintId:'flowHint', prefix:'',
     viewW:1198, viewH:808, zoneH:790,
     gaps:[[292,326],[606,640],[912,946]],
+    staticKeys:['a1','e1','a2','e2','a3','e3','a4','et','a5'],
     nodes:{
       a1:{x:20,y:64,w:272,h:76,t:'screen',tag:'Экран',l:['Расчётные параметры']},
       a2:{x:81,y:168,w:150,h:50,t:'action',tag:'Действие',l:['Добавить']},
@@ -1354,6 +1362,7 @@ body{-webkit-tap-highlight-color:transparent}
     joinLabels:true,
     viewW:1380, viewH:808, zoneH:760,
     gaps:[[312,372],[652,712],[992,1052]],
+    staticKeys:['s1','e1','a1','e2','a2','e3','a3','e4','a4','e5','a5','e6','a6','e7'],
     nodes:{
       s1:{x:20,y:64,w:292,h:54,t:'state',tag:'Старт',l:['Начало']},
       a1:{x:20,y:154,w:292,h:76,t:'screen',tag:'Экран',l:['Страница входа']},
