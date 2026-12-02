@@ -473,6 +473,19 @@ body{-webkit-tap-highlight-color:transparent}
   .fan{--w:26cqw;--step:10.8cqw;--step-hover:13.8cqw}
 }
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114831422', 'ym');
+
+    ym(114831422, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114831422" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="mblur" x="-25%" y="-5%" width="150%" height="110%"><feGaussianBlur stdDeviation="14 0"/></filter><filter id="mblur2" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="28 0"/></filter><filter id="rimfx" x="-25%" y="-15%" width="150%" height="115%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 .94  0 0 0 0 .92  0 0 0 0 .88  0 0 0 24 -19" result="solid"/><feGaussianBlur in="solid" stdDeviation="0.9" result="rim"/><feColorMatrix in="solid" type="matrix" values="0 0 0 0 .91  0 0 0 0 .35  0 0 0 0 .11  0 0 0 .55 0" result="o"/><feGaussianBlur in="o" stdDeviation="14" result="g"/><feOffset in="g" dy="10" result="g2"/><feMerge><feMergeNode in="g2"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
@@ -1507,6 +1520,24 @@ body{-webkit-tap-highlight-color:transparent}
       new ResizeObserver(sync).observe(b);
     });
   }
+})();
+</script>
+<script>
+/* Yandex.Metrika: SPA-переходы по #hash и цели */
+(function(){
+  var ID = 114831422;
+  function metrika(fn){ if (typeof ym === 'function') fn(); }
+  window.addEventListener('hashchange', function(){
+    metrika(function(){ ym(ID, 'hit', location.origin + location.pathname + location.hash); });
+  });
+  document.addEventListener('DOMContentLoaded', function(){
+    var tg = document.querySelector('a[href^="https://t.me/"]');
+    if (tg) tg.addEventListener('click', function(){ metrika(function(){ ym(ID, 'reachGoal', 'telegram'); }); });
+    var cv = document.getElementById('cv-link');
+    if (cv) cv.addEventListener('click', function(){ metrika(function(){ ym(ID, 'reachGoal', 'cv_open'); }); });
+    var dl = document.getElementById('cv-download');
+    if (dl) dl.addEventListener('click', function(){ metrika(function(){ ym(ID, 'reachGoal', 'cv_download'); }); });
+  });
 })();
 </script>
 </body>
