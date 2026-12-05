@@ -253,7 +253,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
 /* ---------- встроенный кликабельный прототип (кейс 1) ---------- */
 .block.proto-block{display:block}
 .block.proto-block>*{max-width:none}
-.block.proto-block>h2{margin-bottom:20px}
+.block.proto-block>h2{margin-bottom:28px}
 .proto-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .proto-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
 .proto-dots{display:flex;gap:6px}
@@ -265,9 +265,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
 .proto-hint{margin:14px 0 0;font-size:12px;color:var(--muted)}
 .block p.text-soft{color:var(--soft-text)}
 .block.proto-block>p{margin:0 0 20px;color:var(--soft-text)}
-.block .outro-highlight{background:var(--orange);padding:18px 20px;margin:0 0 20px}
-.outro-highlight .step{margin:0 0 8px;color:#1B1B1A}
-.block .outro-highlight p.tone-ink{color:#1B1B1A;margin:0}
+.block .outro-highlight{background:var(--card);border-radius:12px;padding:18px 20px;margin:0 0 20px}
+.outro-highlight .step{margin:0 0 8px;color:var(--ink)}
+.block .outro-highlight p.tone-ink{color:var(--ink);margin:0}
 @media (max-width:600px){.proto-frame iframe{height:620px}.proto-url{display:none}}
 /* ---------- card fan: overlapping screenshots that spread apart on hover ---------- */
 .band.fan-band{padding:clamp(30px,4.4vw,58px) 0;container-type:inline-size;overflow:hidden;background:transparent}
@@ -333,7 +333,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
 /* результаты: две карточки на всю ширину контента, в стиле карточек гипотез */
 .block.results-block{display:block}
 .block.results-block>*{max-width:none}
-.block.results-block>h2{margin-bottom:20px}
+.block.results-block>h2{margin-bottom:28px}
 .results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .results-grid .hypo-card h3{font-size:1.28rem;line-height:1.25;margin-bottom:12px}
 @media (max-width:860px){.results-grid{gap:16px}}
@@ -718,11 +718,6 @@ body{-webkit-tap-highlight-color:transparent}
       <li><span class="n">02</span><span><b>Таймлайн:</b> «Сразу виден статус отправления, всё легко считывается».</span></li>
       <li><span class="n">03</span><span><b>Отчётность:</b> «Возможность скачать PDF&nbsp;— это огромный плюс. Больше не&nbsp;нужно бегать к&nbsp;принтеру и&nbsp;сканеру».</span></li>
       <li><span class="n">04</span><span><b>Единый стиль:</b>&nbsp;Пользователи отметили, что переход между модулями стал незаметным.</span></li>
-    </ul>
-    <h3 class="step">Количественные показатели (качественная оценка)</h3>
-    <ul class="list text">
-      <li><span class="n">01</span><span class="tone-ink">Время на&nbsp;поиск статуса сообщения сократилось (по&nbsp;оценке респондентов&nbsp;— «в&nbsp;разы»).</span></li>
-      <li><span class="n">02</span><span class="tone-ink">Удовлетворённость интерфейсом выросла до&nbsp;5/5.</span></li>
     </ul>
     <h3 class="step">Вывод</h3>
     <p class="tone-ink"><span class="mark">Гипотезы подтверждены</span>. Визуальный таймлайн, возможность скачивания PDF&nbsp;и приведение к&nbsp;единому стилю закрыли ключевые боли пользователей.</p>
