@@ -334,9 +334,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
 .block.results-block{display:block}
 .block.results-block>*{max-width:none}
 .block.results-block>h2{margin-bottom:28px}
-.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .results-grid .hypo-card h3{font-size:1.28rem;line-height:1.25;margin-bottom:12px}
-@media (max-width:860px){.results-grid{gap:16px}}
+@media (max-width:860px){.results-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media (max-width:600px){.results-grid{grid-template-columns:1fr;gap:12px}.results-grid .hypo-card h3{font-size:1.15rem}}
 .quote{margin:0 0 18px;padding:2px 0 2px 20px;border-left:3px solid var(--orange);color:var(--ink);font-size:.95rem;line-height:1.7}
 .statement{margin:0 0 72px}
@@ -588,6 +588,10 @@ body{-webkit-tap-highlight-color:transparent}
       <article class="hypo-card">
         <h3>Единый стиль</h3>
         <p>Интерфейс приведён в&nbsp;общий вид по&nbsp;брендбуку и&nbsp;дополнен новыми элементами, улучшающими пользовательский опыт.</p>
+      </article>
+      <article class="hypo-card">
+        <h3>Меньше шагов до отчёта</h3>
+        <p>Генерацию отчёта перенесли на&nbsp;основную вкладку мониторинга: документ формируется по&nbsp;активным фильтрам, без перехода в&nbsp;отдельный экран и&nbsp;повторного задания параметров.</p>
       </article>
     </div>
   </div>
