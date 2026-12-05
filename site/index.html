@@ -330,6 +330,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-off
 .problem-card{background:var(--card);border-radius:14px;padding:22px 24px 24px}
 .problem-card h3{font-family:"Onest","Segoe UI",Helvetica,Arial,sans-serif;font-weight:600;font-size:1rem;line-height:1.3;color:var(--ink);margin:0 0 8px}
 .problem-card p{font-size:.88rem;line-height:1.55;color:var(--muted);margin:0}
+/* результаты: две карточки на всю ширину контента */
+.block.results-block{display:block}
+.block.results-block>*{max-width:none}
+.block.results-block>h2{margin-bottom:20px}
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.result-card{display:flex;flex-direction:column;background:var(--card);border-radius:16px;padding:24px 26px 26px}
+.result-metric{font-family:var(--display);font-weight:700;font-size:2.6rem;line-height:1;color:var(--orange);margin:0 0 14px}
+.result-card h3{font-family:"Onest","Segoe UI",Helvetica,Arial,sans-serif;font-weight:600;font-size:1.06rem;line-height:1.28;color:var(--ink);margin:0 0 10px}
+.result-card p{font-family:"Onest","Segoe UI",Helvetica,Arial,sans-serif;font-size:.92rem;line-height:1.58;color:var(--muted);margin:0}
+@media (max-width:860px){.results-grid{gap:16px}}
+@media (max-width:600px){.results-grid{grid-template-columns:1fr;gap:12px}.result-card{padding:20px 18px 22px;border-radius:14px}.result-metric{font-size:2.2rem}}
 .quote{margin:0 0 18px;padding:2px 0 2px 20px;border-left:3px solid var(--orange);color:var(--ink);font-size:.95rem;line-height:1.7}
 .statement{margin:0 0 72px}
 .statement .step{margin:0 0 22px}
@@ -571,11 +582,25 @@ body{-webkit-tap-highlight-color:transparent}
   </header>
   <figure class="case-cover"><img src="assets/monitoring-mockup.webp" width="2400" height="1600" alt="Обложка проекта: модуль мониторинга документов на&nbsp;экране монитора"></figure>
 
+  <div class="block results-block"><h2 class="about-h">Результаты</h2>
+    <div class="results-grid">
+      <article class="result-card">
+        <span class="result-metric">2×</span>
+        <h3>Поиск статуса отправления</h3>
+        <p>Время поиска статуса отправления сократилось в&nbsp;2 раза.</p>
+      </article>
+      <article class="result-card">
+        <h3>Единый стиль</h3>
+        <p>Интерфейс приведён в&nbsp;общий вид по&nbsp;брендбуку и&nbsp;дополнен новыми элементами, улучшающими пользовательский опыт.</p>
+      </article>
+    </div>
+  </div>
+
   <div class="block"><h2 class="about-h">О&nbsp;проекте</h2>
     <dl class="rows">
       <div><dt>Продукт</dt><dd>Экосистема документооборота (Enterprise B2B&nbsp;/ GovTech). Модуль «Монитор» отслеживает путь сообщений, созданных в&nbsp;модуле «Документооборот».</dd></div>
       <div><dt>Пользователи</dt><dd>Администраторы, которые следят за&nbsp;прохождением отправлений и&nbsp;готовят отчётность перед вышестоящими.</dd></div>
-      <div><dt>Команда</dt><dd>Архитектор, продакт, UX/UI-дизайнер, фронтенд-разработчик, бэкенд-разработчик, тестировщик. Модуль «Документооборот», где конфигурируются пакеты сообщений, параллельно делала другая команда.</dd></div>
+      <div><dt>Команда</dt><dd>Архитектор, продакт, UX/UI-дизайнер, фронтенд-разработчик, бэкенд-разработчик, тестировщик.</dd></div>
       <div><dt>Моя роль</dt><dd>Изучение конкурентов, проведение глубинных интервью, выделение ключевых болей пользователей, формулирование гипотез. Редизайн модуля мониторинга отправлений, проектирование пути сообщения и&nbsp;статусной модели.</dd></div>
     </dl>
   </div>
