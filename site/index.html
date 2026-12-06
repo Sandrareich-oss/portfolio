@@ -985,24 +985,40 @@ body{-webkit-tap-highlight-color:transparent}
   var link=document.getElementById('cv-link'); if(!link) return;
   var viewer=document.getElementById('cv-viewer'), box=document.getElementById('cv-pages');
   var downloadBtn=document.getElementById('cv-download');
-  var url=null;
+  var url=null, pdfFile=null;
+  var pdfName='Александра_Козлова_CV.pdf';
+  var isIOS=/iP(hone|ad|od)/.test(navigator.platform||navigator.userAgent);
   try{
-    var bin=atob(document.getElementById('cv-pdf').textContent.trim()), n=bin.length, u8=new Uint8Array(n);
-    for(var i=0;i<n;i++) u8[i]=bin.charCodeAt(i);
-    url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
+    var bin=atob(document.getElementById('cv-pdf').textContent.trim()), n=bin.length, bytes=new Uint8Array(n);
+    for(var i=0;i<n;i++) bytes[i]=bin.charCodeAt(i);
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    url=URL.createObjectURL(blob);
+    if(typeof File!=='undefined') pdfFile=new File([blob],pdfName,{type:'application/pdf'});
     link.setAttribute('href',url);
-    link.setAttribute('download','Александра_Козлова_CV.pdf');
-  }catch(e){ url=null; }
+    link.setAttribute('download',pdfName);
+  }catch(e){ url=null; pdfFile=null; }
   if(downloadBtn) downloadBtn.disabled=!url;
 
-  function downloadPdf(){
-    if(!url) return;
+  function downloadViaAnchor(){
     var a=document.createElement('a');
-    a.href=url;
-    a.download='Александра_Козлова_CV.pdf';
+    // A real file URL also works where blob downloads are blocked.
+    a.href=location.protocol==='file:'?url:'cv.pdf';
+    a.download=pdfName;
+    if(isIOS) a.target='_blank';
+    a.rel='noopener';
     document.body.appendChild(a);
     a.click();
     a.remove();
+  }
+  function downloadPdf(){
+    if(!url) return;
+    // Mobile Safari ignores `download` on blob: URLs — offer the native share sheet,
+    // and fall back to the real file if sharing is unavailable or cancelled.
+    if(isIOS && pdfFile && navigator.share && navigator.canShare && navigator.canShare({files:[pdfFile]})){
+      navigator.share({files:[pdfFile],title:pdfName}).catch(downloadViaAnchor);
+      return;
+    }
+    downloadViaAnchor();
   }
   function openViewer(){
     if(!box.children.length){
