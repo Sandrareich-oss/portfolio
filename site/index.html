@@ -505,9 +505,9 @@ body{-webkit-tap-highlight-color:transparent}
 .process-text.solo{width:calc(50% - 18px);max-width:none;margin:0 0 32px}
 .feedback-stack{position:relative;height:170vh;margin:0 0 48px}
 .feedback-stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.feedback-stage img{position:absolute;width:min(62%,760px);height:auto;max-height:none}
-.feedback-base{right:0;top:8%}
-.feedback-overlay{left:0;bottom:4%;opacity:0;transform:translateY(16%);will-change:transform,opacity}
+.feedback-stage img{position:absolute;width:min(72%,900px);height:auto;max-height:none}
+.feedback-base{right:0;top:6%}
+.feedback-overlay{left:0;bottom:12%;opacity:0;transform:translateY(28%);will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce),(max-width:860px){.feedback-stack{height:auto}.feedback-stage{position:relative;height:auto;aspect-ratio:900/550}.feedback-stage img{width:70%;max-height:none}.feedback-base{right:0;top:0}.feedback-overlay{left:0;bottom:0;top:auto;opacity:1;transform:none}}
 </style>
 <!-- Yandex.Metrika counter -->
@@ -1647,7 +1647,7 @@ body{-webkit-tap-highlight-color:transparent}
     var span=Math.max(1,stack.offsetHeight-window.innerHeight);
     var p=Math.max(0,Math.min(1,-r.top/span));
     overlay.style.opacity=p.toFixed(3);
-    overlay.style.transform="translateY("+((1-p)*16).toFixed(2)+"%)";
+    overlay.style.transform="translateY("+((1-p)*28).toFixed(2)+"%)";
   }
   function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(function(){tick=false;render();}); }
   window.addEventListener("scroll",onScroll,{passive:true});
