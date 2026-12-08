@@ -9,7 +9,7 @@
 ├─ site/
 │  ├─ index.html                     # сам сайт (HTML + CSS + JS + изображения в base64)
 │  ├─ cv.pdf                          # отдельная копия резюме — качается на мобильных вместо blob:
-│  ├─ assets/                        # внешние медиа: mockup.png, mockup-main.png, monitoring-mockup.webp, monitoring-research.webp, monitoring-legacy.webp, block-1.png, formula-editor.png, process-modal-window.svg, process-modal.svg, process-color-image.svg, process-color-text.svg, process-feedback-text.svg, process-feedback-base.svg, process-feedback-overlay.svg, fbd-editor.mp4
+│  ├─ assets/                        # внешние медиа: mockup.png, mockup-main.png, monitoring-mockup.webp, monitoring-research.webp, monitoring-legacy.webp, block-1.png, formula-editor.png, process-modal-window.webp, process-modal.svg, process-color-image.svg, process-color-text.svg, process-feedback-text.svg, process-feedback-base.webp, process-feedback-overlay.webp, fbd-editor.mp4
 │  ├─ monitor-demo.html               # кликабельный прототип «Монитора», встроен в кейс 1
 │  └─ demo-assets/                    # логотип и аватар прототипа
 ├─ serve.ps1                         # локальный запуск (Python http.server + браузер)
