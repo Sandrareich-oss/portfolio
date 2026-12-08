@@ -870,7 +870,7 @@ body{-webkit-tap-highlight-color:transparent}
 </div>
     <div class="feedback-stack"><div class="feedback-stage">
       <img class="feedback-base" src="assets/process-feedback-base.webp" width="1600" height="900" loading="lazy" decoding="async" alt="FBD-редактор: начало сборки формулы">
-      <img class="feedback-overlay" src="assets/process-feedback-overlay.webp" width="1600" height="900" loading="lazy" decoding="async" alt="FBD-редактор: собранная цепочка блоков">
+      <img class="feedback-overlay" src="assets/process-feedback-overlay.webp" width="1777" height="1077" loading="lazy" decoding="async" alt="FBD-редактор: собранная цепочка блоков">
     </div></div>
     <figure class="process-block1"><img src="assets/block-1.png" width="1905" height="4503" alt="Процесс работы с FBD-редактором: защита от ошибок, цветовое кодирование, мгновенный фидбек и тестирование на достоверность"></figure>
   </div>
@@ -1645,9 +1645,9 @@ body{-webkit-tap-highlight-color:transparent}
   function render(){
     var r=stack.getBoundingClientRect();
     var span=Math.max(1,stack.offsetHeight-window.innerHeight);
-    var p=Math.max(0,Math.min(1,-r.top/span));
-    var q=Math.min(1,p*1.6);
-    overlay.style.opacity=q.toFixed(3);
+    var p=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(span+window.innerHeight*0.5)));
+    var q=p*p*(3-2*p);
+    overlay.style.opacity=Math.min(1,q*1.15).toFixed(3);
     overlay.style.transform="translateY("+((1-q)*28).toFixed(2)+"%)";
   }
   function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(function(){tick=false;render();}); }
