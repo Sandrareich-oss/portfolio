@@ -505,11 +505,11 @@ body{-webkit-tap-highlight-color:transparent}
 .process-text.solo{width:calc(50% - 18px);max-width:none;margin:0 0 32px}
 .card-stack{position:relative;margin:0 0 48px}
 .card{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center}
-.card-face{position:relative;width:100%;height:100%;border-radius:24px 24px 0 0;background:#1B1B1A;overflow:hidden;transform-origin:50% 50%;will-change:transform;box-shadow:0 -12px 40px rgba(0,0,0,.28)}
-.card-face img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:80%;max-width:92%;object-fit:contain}
-.card-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
-@media (max-width:860px){.card{height:84vh;height:84svh}.card-face{border-radius:16px 16px 0 0}.card-face img{height:72%;max-width:94%}}
-@media (prefers-reduced-motion:reduce){.card{position:relative;height:auto;display:block;margin:0 0 32px}.card-face{height:auto;aspect-ratio:16/9;border-radius:16px;transform:none!important;box-shadow:none}.card-face img{position:static;transform:none;width:100%;height:auto;max-width:none}.card-shade{display:none}}
+.card-frame{position:relative;width:min(100%,153vh);transform-origin:50% 50%;will-change:transform}
+.card-frame img{display:block;width:100%;height:auto;border-radius:22px 22px 0 0}
+.card-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;border-radius:22px 22px 0 0}
+@media (max-width:860px){.card{height:84vh;height:84svh}.card-frame{width:min(100%,150svh)}.card-frame img,.card-shade{border-radius:14px 14px 0 0}}
+@media (prefers-reduced-motion:reduce){.card{position:relative;height:auto;display:block;margin:0 0 32px}.card-frame{transform:none!important}.card-shade{display:none}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -871,13 +871,13 @@ body{-webkit-tap-highlight-color:transparent}
 </div>
 <div class="card-stack" id="cardStack">
   <div class="card">
-    <div class="card-face">
+    <div class="card-frame">
       <img src="assets/process-feedback-base.webp" width="1600" height="900" decoding="async" alt="FBD-редактор: начало сборки формулы">
       <span class="card-shade" aria-hidden="true"></span>
     </div>
   </div>
   <div class="card">
-    <div class="card-face">
+    <div class="card-frame">
       <img src="assets/process-feedback-overlay.webp" width="1600" height="900" decoding="async" alt="FBD-редактор: собранная цепочка блоков">
       <span class="card-shade" aria-hidden="true"></span>
     </div>
@@ -1651,7 +1651,7 @@ body{-webkit-tap-highlight-color:transparent}
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   if(reduce.matches) return;
   var cards=[].slice.call(stack.querySelectorAll('.card'));
-  var faces=cards.map(function(c){return c.querySelector('.card-face');});
+  var faces=cards.map(function(c){return c.querySelector('.card-frame');});
   var shades=cards.map(function(c){return c.querySelector('.card-shade');});
   var cur=cards.map(function(){return 0;});
   var tgt=cards.map(function(){return 0;});
