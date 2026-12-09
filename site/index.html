@@ -1659,6 +1659,8 @@ body{-webkit-tap-highlight-color:transparent}
   document.addEventListener('DOMContentLoaded', function(){
     var tg = document.querySelector('a[href^="https://t.me/"]');
     if (tg) tg.addEventListener('click', function(){ metrika(function(){ ym(ID, 'reachGoal', 'telegram'); }); });
+    var li = document.querySelector('a[href*="linkedin.com/in/"]');
+    if (li) li.addEventListener('click', function(){ metrika(function(){ ym(ID, 'reachGoal', 'linkedin'); }); });
     var cv = document.getElementById('cv-link');
     if (cv) cv.addEventListener('click', function(){ metrika(function(){ ym(ID, 'reachGoal', 'cv_open'); }); });
     var dl = document.getElementById('cv-download');
