@@ -507,6 +507,8 @@ body{-webkit-tap-highlight-color:transparent}
 .card + .card{margin-top:-22vh}
 #view-project-2 .process-block > div:nth-of-type(4){margin-bottom:0}
 #view-project-2 .process-block > div:nth-of-type(5){margin-top:calc(56px - var(--stack-tail1,0px))}
+#view-project-2 > .process-block{margin-bottom:0}
+#view-project-2 > .process-block + .block{margin-top:calc(56px - var(--stack-tail2,0px))}
 #view-project-2 .process-block > div:nth-of-type(6){margin-bottom:0}
 .card-frame{position:relative;width:min(100%,153vh);transform-origin:50% 50%;will-change:transform}
 .card-frame img{display:block;width:100%;height:auto;border-radius:8px}
@@ -1706,11 +1708,12 @@ body{-webkit-tap-highlight-color:transparent}
     u.raf=moving?requestAnimationFrame(function(){step(u);}):null;
   }
   function syncTail(){
-    var s=document.getElementById('cardStack'); if(!s) return;
-    var cards=[].slice.call(s.querySelectorAll('.card'));
-    var last=cards[cards.length-1], frame=last.querySelector('.card-frame');
-    var tail=last.getBoundingClientRect().height-frame.getBoundingClientRect().height;
-    document.documentElement.style.setProperty('--stack-tail1',Math.max(0,tail).toFixed(0)+'px');
+    stacks.forEach(function(s,i){
+      var cards=[].slice.call(s.querySelectorAll('.card'));
+      var last=cards[cards.length-1], frame=last.querySelector('.card-frame');
+      var tail=last.getBoundingClientRect().height-frame.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--stack-tail'+(i+1),Math.max(0,tail).toFixed(0)+'px');
+    });
   }
   function kick(){ syncTail(); units.forEach(function(u){ if(!u.raf) u.raf=requestAnimationFrame(function(){step(u);}); }); }
   window.addEventListener('load',syncTail);
