@@ -504,14 +504,14 @@ body{-webkit-tap-highlight-color:transparent}
 #view-project-2 .process-block > .process-pair:nth-of-type(2){margin-bottom:56px}
 @media (max-width:860px){.process-pair{grid-template-columns:1fr;gap:24px}}
 .process-text.solo{width:calc(50% - 18px);max-width:none;margin:0 0 28px}
-.card-stack{position:relative;margin:0 0 48px}
-.card{position:sticky;top:var(--case-bar-h,0px);height:100vh;height:100svh;display:flex;align-items:flex-start;justify-content:center}
+.card-stack{position:relative;height:180vh;margin:0 0 56px}
+.card{position:sticky;top:var(--case-bar-h,0px);height:auto;padding-bottom:56px;display:flex;align-items:flex-start;justify-content:center}
 .card + .card{margin-top:-22vh}
 .card-frame{position:relative;width:min(100%,153vh);transform-origin:50% 50%;will-change:transform}
 .card-frame img{display:block;width:100%;height:auto;border-radius:8px}
 .card-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;border-radius:8px}
-@media (max-width:860px){.card{height:84vh;height:84svh}.card + .card{margin-top:-16vh}.card-frame{width:min(100%,150svh)}.card-frame img,.card-shade{border-radius:8px}}
-@media (prefers-reduced-motion:reduce){.card{position:relative;height:auto;display:block;margin:0 0 32px}.card-frame{transform:none!important}.card-shade{display:none}}
+@media (max-width:860px){.card{height:auto;padding-bottom:56px}.card + .card{margin-top:-16vh}.card-frame{width:min(100%,150svh)}.card-frame img,.card-shade{border-radius:8px}}
+@media (prefers-reduced-motion:reduce){.card-stack{height:auto}.card{position:relative;height:auto;padding-bottom:0;display:block;margin:0 0 32px}.card-frame{transform:none!important}.card-shade{display:none}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
